@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página de seleção de perfis da Netflix">
+    <title>Netflix - Quem está assistindo?</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <h1>Quem está assistindo?</h1>
+        <div class="toggle-container">
+            <input type="checkbox" id="theme-toggle">
+            <label for="theme-toggle" class="toggle-switch"></label>
+        </div>
+    </header>
+
+    <main>
+        <section class="profiles" aria-label="Seleção de perfis">
+            <ul>
+                <li>
+                    <ul>
+                        <li><a href="catalogo/catalogo.html" class="profile-link" data-name="gui" data-img="asset/perfil-1.png"><article class="profile">
+                            <img src="asset/perfil-1.png" alt="Um retrato estilizado no estilo GTA do Perfil 1">
+                            <p>gui</p>
+                        </article></a></li>
+                        <li><a href="catalogo/catalogo.html" class="profile-link" data-name="louco" data-img="asset/perfil-2.png"><article class="profile">
+                            <img src="asset/perfil-2.png" alt="Um pato de borracha amarelo com óculos escuros representando o Perfil 2">
+                            <p>louco</p>
+                        </article></a></li>
+                        <li><a href="catalogo/catalogo.html" class="profile-link" data-name="aquele alguem" data-img="asset/perfil-3.png"><article class="profile">
+                            <img src="asset/perfil-3.png" alt="Um robô futurista relaxando enquanto acumula energia representando o Perfil 3">
+                            <p>aquele alguem</p>
+                        </article></a></li>
+                        <li><a href="catalogo/catalogo.html" class="profile-link" data-name="jota" data-img="asset/perfil-4.png"><article class="profile">
+                            <img src="asset/perfil-4.png" alt="Uma personagem com visual inspirado em animação stop motion representando o Perfil 4">
+                            <p>jota</p>
+                        </article></a></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        // Toggle switch para alternar entre dark e light mode
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('change', () => {
+            document.body.classList.toggle('light');
+        });
+
+        // Salvar perfil ativo no localStorage antes de ir para catalogo.html
+        const profileLinks = document.querySelectorAll('.profile-link');
+        profileLinks.forEach(link => {
+            link.addEventListener('click', (event) => {
+                const profileName = link.getAttribute('data-name');
+                const profileImg = link.getAttribute('data-img');
+
+                if (profileName && profileImg) {
+                    localStorage.setItem('activeProfile', JSON.stringify({
+                        name: profileName,
+                        img: profileImg
+                    }));
+                }
+
+                // Navegação normal continuará após armazenar dados
+            });
+        });
+    </script>
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+/* Reset básico - Remove margens e paddings padrão de todos os elementos */
+* {
+    margin: 0;
+    /* Remove margem externa */
+    padding: 0;
+    /* Remove preenchimento interno */
+    box-sizing: border-box;
+    /* Inclui padding e border no cálculo da largura/altura */
+}
+
+/* Corpo da página - Define o estilo geral da página */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Define a família de fontes */
+    background-color: #181818;
+    /* Cor de fundo preta */
+    background-image: url("asset/fundo-dark.png");
+    color: #ffffff;
+    /* Cor do texto branca */
+    min-height: 100vh;
+    /* Altura mínima de 100% da viewport */
+    display: flex;
+    /* Usa flexbox para layout */
+    flex-direction: column;
+    /* Direção vertical dos itens flex */
+    justify-content: center;
+    /* Centraliza verticalmente */
+    align-items: center;
+    /* Centraliza horizontalmente */
+    padding: 20px;
+    /* Preenchimento interno de 20px */
+}
+
+/* Modo claro */
+body.light {
+    background-image: url("asset/fundo-light.png");
+    color: #000000; /* Cor do texto preta no modo claro */
+}
+
+/* Header - Estilo para o cabeçalho */
+header {
+    text-align: center;
+    /* Alinha o texto ao centro */
+    margin-bottom: 50px;
+    /* Margem inferior de 50px */
+}
+
+header h1 {
+    font-size: 3rem;
+    /* Tamanho da fonte de 3rem */
+    font-weight: 400;
+    /* Peso da fonte normal */
+    letter-spacing: -0.02em;
+    /* Espaçamento entre letras reduzido */
+    color: #ffffff;
+    /* Cor do texto branca */
+}
+
+/* Modo claro para h1 */
+body.light header h1 {
+    color: #000000; /* Cor do texto preta no modo claro */
+}
+
+/* Toggle switch */
+.toggle-container {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+}
+
+#theme-toggle {
+    display: none;
+}
+
+.toggle-switch {
+    display: block;
+    width: 50px;
+    height: 24px;
+    background: #ccc;
+    border-radius: 24px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.toggle-switch::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.toggle-switch::after {
+    content: '🌙';
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #333;
+    transition: opacity 0.3s;
+}
+
+#theme-toggle:checked + .toggle-switch::after {
+    content: '☀️';
+    left: auto;
+    right: 5px;
+}
+
+#theme-toggle:checked + .toggle-switch {
+    background: #6ae046;
+}
+
+#theme-toggle:checked + .toggle-switch::before {
+    transform: translateX(26px);
+}
+
+/* Main - Conteúdo principal */
+main {
+    width: 100%;
+    /* Largura total */
+    max-width: 1200px;
+    /* Largura máxima de 1200px */
+}
+
+/* Seção de perfis - Container dos perfis */
+.profiles ul {
+    display: grid;
+    /* Usa CSS Grid para layout */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Colunas automáticas com mínimo 200px */
+    gap: 40px;
+    /* Espaço entre itens de 40px */
+    justify-items: center;
+    /* Centraliza itens horizontalmente */
+    padding: 20px;
+    /* Preenchimento interno de 20px */
+    list-style: none;
+    /* Remove os marcadores da lista */
+    margin: 0 auto;
+    /* Centraliza o container horizontalmente */
+}
+
+/* Cada perfil - Estilo individual de cada perfil */
+.profile {
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Direção vertical */
+    align-items: center;
+    /* Centraliza itens */
+    cursor: pointer;
+    /* Cursor de ponteiro para indicar clicável */
+    transition: transform 0.3s ease;
+    /* Transição suave na transformação */
+    padding: 20px;
+    /* Preenchimento interno de 20px */
+    border-radius: 8px;
+    /* Bordas arredondadas de 8px */
+}
+
+.profile:hover {
+    transform: scale(1.05);
+    /* Aumenta o tamanho em 5% no hover */
+}
+
+.profile img {
+    width: 150px;
+    /* Largura de 150px */
+    height: 150px;
+    /* Altura de 150px */
+    border-radius: 4px;
+    /* Bordas arredondadas de 4px */
+    object-fit: cover;
+    /* Ajusta a imagem para cobrir o espaço */
+    margin-bottom: 15px;
+    /* Margem inferior de 15px */
+    border: 3px solid transparent;
+    /* Borda transparente de 3px */
+    transition: border-color 0.3s ease;
+    /* Transição na cor da borda */
+}
+
+.profile:hover img {
+    border-color: #6ae04686;
+    /* Borda branca no hover */
+}
+
+.profile p {
+    font-size: 1.2rem;
+    /* Tamanho da fonte de 1.2rem */
+    font-weight: 300;
+    /* Peso da fonte leve */
+    text-align: center;
+    /* Alinha o texto ao centro */
+    color: #ffffff;
+    /* Cor do texto branca */
+}
+
+/* Modo claro para .profile p */
+body.light .profile p {
+    color: #000000; /* Cor do texto preta no modo claro */
+}
+
+/* Responsividade - Ajustes para telas menores */
+@media (max-width: 768px) {
+
+    /* Para telas até 768px (tablets) */
+    header h1 {
+        font-size: 2rem;
+        /* Reduz o tamanho da fonte */
+    }
+
+    .profiles ul {
+        grid-template-columns: repeat(2, 1fr);
+        /* Duas colunas para telas menores */
+        gap: 30px;
+        /* Reduz o espaço entre itens */
+    }
+
+    .profile img {
+        width: 120px;
+        /* Reduz a largura da imagem */
+        height: 120px;
+        /* Reduz a altura da imagem */
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Para telas até 480px (celulares) */
+    body {
+        padding: 10px;
+        /* Reduz o preenchimento */
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        /* Reduz ainda mais o tamanho da fonte */
+    }
+
+    .profiles ul {
+        grid-template-columns: repeat(2, 1fr);
+        /* Duas colunas para telas pequenas */
+        gap: 20px;
+        /* Reduz o espaço entre itens */
+    }
+
+    .profile {
+        padding: 15px;
+        /* Reduz o preenchimento */
+    }
+
+    .profile img {
+        width: 100px;
+        /* Reduz a largura da imagem */
+        height: 100px;
+        /* Reduz a altura da imagem */
+    }
+
+    .profile p {
+        font-size: 1rem;
+        /* Reduz o tamanho da fonte do texto */
+    }
+}
+
+@media (min-width: 900px) {
+    .profiles ul {
+        display: flex; /* Usa Flexbox para layout horizontal */
+        flex-wrap: wrap; /* Permite quebra de linha se necessário */
+        justify-content: center; /* Centraliza os itens horizontalmente */
+        gap: 40px; /* Espaço entre itens */
+    }
+}
